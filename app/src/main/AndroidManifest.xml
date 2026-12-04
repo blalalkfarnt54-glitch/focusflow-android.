@@ -22,6 +22,8 @@
 
         <activity android:name=".StatsActivity" />
         <activity android:name=".HelpActivity" />
+        <activity android:name=".AchievementsActivity" />
+        <activity android:name=".SettingsActivity" />
         <activity android:name=".NoteEditActivity" android:windowSoftInputMode="adjustResize" />
 
         <receiver
