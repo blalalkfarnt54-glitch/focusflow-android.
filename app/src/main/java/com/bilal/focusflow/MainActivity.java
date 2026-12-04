@@ -1,5 +1,6 @@
 package com.bilal.focusflow;
 
+import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
@@ -32,11 +33,16 @@ public class MainActivity extends AppCompatActivity {
 
     private Button btnTabTimer, btnTabTasks, btnTabNotes;
     private RingView ringView;
+    private TextView tvStreak, tvStreakMsg;
     private SharedPreferences prefs;
 
     private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
             (sp, key) -> {
-                if ("tasks".equals(key)) refreshProgress();
+                if ("tasks".equals(key)) {
+                    refreshProgress();
+                } else if (key != null && key.startsWith("stat_")) {
+                    refreshStreak();
+                }
             };
 
     @Override
@@ -48,6 +54,8 @@ public class MainActivity extends AppCompatActivity {
         btnTabTasks = findViewById(R.id.btnTabTasks);
         btnTabNotes = findViewById(R.id.btnTabNotes);
         ringView = findViewById(R.id.ringView);
+        tvStreak = findViewById(R.id.tvStreak);
+        tvStreakMsg = findViewById(R.id.tvStreakMsg);
 
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         prefs.registerOnSharedPreferenceChangeListener(prefListener);
@@ -61,14 +69,25 @@ public class MainActivity extends AppCompatActivity {
         ((TextView) findViewById(R.id.tvQuoteBottom)).setText(q[1]);
 
         refreshProgress();
+        refreshStreak();
 
         btnTabTimer.setOnClickListener(v -> show(TAG_TIMER));
         btnTabTasks.setOnClickListener(v -> show(TAG_TASKS));
         btnTabNotes.setOnClickListener(v -> show(TAG_NOTES));
 
+        findViewById(R.id.qaTimer).setOnClickListener(v -> show(TAG_TIMER));
+        findViewById(R.id.qaStats).setOnClickListener(v -> showStats());
+        findViewById(R.id.qaHelp).setOnClickListener(v -> showHelp());
+
         if (savedInstanceState == null) {
             show(TAG_TASKS);
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refreshStreak();
     }
 
     @Override
@@ -77,7 +96,7 @@ public class MainActivity extends AppCompatActivity {
         prefs.unregisterOnSharedPreferenceChangeListener(prefListener);
     }
 
-    private void refreshProgress() {
+    private int[] taskCounts() {
         int total = 0, done = 0;
         try {
             JSONArray arr = new JSONArray(prefs.getString("tasks", "[]"));
@@ -87,7 +106,52 @@ public class MainActivity extends AppCompatActivity {
             }
         } catch (Exception ignored) {
         }
-        ringView.setProgress(total == 0 ? 0 : done * 100 / total);
+        return new int[]{done, total};
+    }
+
+    private void refreshProgress() {
+        int[] t = taskCounts();
+        ringView.setProgress(t[1] == 0 ? 0 : t[0] * 100 / t[1]);
+    }
+
+    private void refreshStreak() {
+        int streak = Stats.getStreak(this);
+        int today = Stats.getTodaySessions(this);
+        tvStreak.setText(streak + " يوم");
+        if (streak == 0) {
+            tvStreakMsg.setText("أكمل جلسة تركيز لتبدأ سلسلتك");
+        } else if (today > 0) {
+            tvStreakMsg.setText("أنت على الطريق الصحيح\nاستمر في التقدم");
+        } else {
+            tvStreakMsg.setText("أكمل جلسة اليوم\nلتحافظ على سلسلتك");
+        }
+    }
+
+    private void showStats() {
+        int[] t = taskCounts();
+        String msg = "جلسات التركيز اليوم: " + Stats.getTodaySessions(this)
+                + "\nإجمالي الجلسات: " + Stats.getTotalSessions(this)
+                + "\nإجمالي دقائق التركيز: " + Stats.getTotalMinutes(this)
+                + "\nسلسلة التركيز: " + Stats.getStreak(this) + " يوم"
+                + "\nالمهام المنجزة: " + t[0] + " من " + t[1];
+        new AlertDialog.Builder(this)
+                .setTitle("إحصائياتي")
+                .setMessage(msg)
+                .setPositiveButton("تمام", null)
+                .show();
+    }
+
+    private void showHelp() {
+        String msg = "• المؤقت: 25 دقيقة تركيز ثم 5 دقائق استراحة.\n"
+                + "• السلسلة: أكمل جلسة تركيز كاملة كل يوم لتزيد.\n"
+                + "• المهام: اضغط للإنجاز، واضغط مطولًا للحذف.\n"
+                + "• الحلقة العلوية: نسبة المهام المنجزة اليوم.\n"
+                + "• الملاحظات: اضغط مطولًا على الملاحظة لحذفها.";
+        new AlertDialog.Builder(this)
+                .setTitle("مساعدة")
+                .setMessage(msg)
+                .setPositiveButton("تمام", null)
+                .show();
     }
 
     private void show(String tag) {
@@ -124,4 +188,4 @@ public class MainActivity extends AppCompatActivity {
         b.setBackgroundResource(on ? R.drawable.bg_button : android.R.color.transparent);
         b.setTextColor(on ? 0xFFFFFFFF : 0xFF94A3B8);
     }
-                }
+            }
