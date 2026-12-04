@@ -208,20 +208,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp" />
-    </LinearLayout>
 
-    <!-- الزر العائم للآلة الحاسبة -->
-    <TextView
-        android:id="@+id/btnCalc"
-        android:layout_width="64dp"
-        android:layout_height="64dp"
-        android:layout_gravity="bottom|end"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="84dp"
-        android:background="@drawable/bg_button"
-        android:gravity="center"
-        android:text="🧮"
-        android:textSize="28sp"
-        android:elevation="8dp" />
+    </LinearLayout>
 
 </FrameLayout>
