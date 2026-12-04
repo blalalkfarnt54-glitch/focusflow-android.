@@ -1,52 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
 
-<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <path
+        android:fillColor="#071329"
+        android:pathData="M0,0h108v108h-108z"/>
 
-    <!-- Permissions -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.INTERNET" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#4169E1"
+        android:strokeWidth="5"
+        android:pathData="M54,13 A41,41 0,1 1,53.9 13"/>
 
-    <application
-        android:allowBackup="true"
-        android:label="تركيزي اليومي"
-        android:supportsRtl="true"
-        android:icon="@drawable/ic_focusflow_launcher"
-        android:roundIcon="@drawable/ic_focusflow_launcher"
-        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#23B8FF"
+        android:strokeWidth="3"
+        android:pathData="M54,27 A27,27 0,1 1,53.9 27"/>
 
-        <!-- Main Activity -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
+    <path
+        android:fillColor="#36B8FF"
+        android:pathData="M48,54 L53,39 L59,66 L64,42 L72,54 L59,70 L42,59 Z"/>
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51,36h6v6h-6z"/>
 
-        </activity>
-
-        <!-- Other Activities -->
-        <activity android:name=".StatsActivity" />
-
-        <activity android:name=".HelpActivity" />
-
-        <activity android:name=".AchievementsActivity" />
-
-        <activity android:name=".SettingsActivity" />
-
-        <activity
-            android:name=".NoteEditActivity"
-            android:windowSoftInputMode="adjustResize" />
-
-        <!-- Timer Receiver -->
-        <receiver
-            android:name=".TimerReceiver"
-            android:exported="false" />
-
-    </application>
-
-</manifest>
+</vector>
