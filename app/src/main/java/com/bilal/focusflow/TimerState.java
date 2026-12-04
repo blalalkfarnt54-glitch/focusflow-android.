@@ -10,6 +10,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
+import android.widget.Toast;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
@@ -128,55 +129,62 @@ public final class TimerState {
 
     private static void schedule(Context c, long end) {
         Context app = c.getApplicationContext();
-        AlarmManager am = (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
-        PendingIntent show = PendingIntent.getActivity(app, 2,
-                new Intent(app, MainActivity.class),
-                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        am.setAlarmClock(new AlarmManager.AlarmClockInfo(end, show), alarmIntent(app));
+        try {
+            AlarmManager am = (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
+            PendingIntent show = PendingIntent.getActivity(app, 2,
+                    new Intent(app, MainActivity.class),
+                    PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+            am.setAlarmClock(new AlarmManager.AlarmClockInfo(end, show), alarmIntent(app));
+        } catch (Throwable t) {
+            Toast.makeText(app, "تعذّر ضبط المنبّه: " + t.getClass().getSimpleName()
+                    + " - " + t.getMessage(), Toast.LENGTH_LONG).show();
+        }
     }
 
     private static void cancel(Context c) {
         Context app = c.getApplicationContext();
-        AlarmManager am = (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
-        am.cancel(alarmIntent(app));
+        try {
+            AlarmManager am = (AlarmManager) app.getSystemService(Context.ALARM_SERVICE);
+            am.cancel(alarmIntent(app));
+        } catch (Throwable ignored) {
+        }
     }
 
     private static void notifyDone(Context c, boolean wasFocus) {
         Context app = c.getApplicationContext();
-
-        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(app,
-                Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-            return;
-        }
-
-        if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel ch = new NotificationChannel(
-                    CHANNEL, "المؤقت", NotificationManager.IMPORTANCE_HIGH);
-            ch.setDescription("تنبيه انتهاء جلسة التركيز أو الاستراحة");
-            ch.enableVibration(true);
-            NotificationManager nm = app.getSystemService(NotificationManager.class);
-            nm.createNotificationChannel(ch);
-        }
-
-        Intent open = new Intent(app, MainActivity.class);
-        open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent pi = PendingIntent.getActivity(app, 0, open,
-                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-
-        NotificationCompat.Builder b = new NotificationCompat.Builder(app, CHANNEL)
-                .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle(wasFocus ? "أحسنت! انتهت جلسة التركيز 🎉" : "انتهت الاستراحة")
-                .setContentText(wasFocus
-                        ? "خذ استراحة " + getBreakMin(app) + " دقائق"
-                        : "جاهز لجلسة تركيز جديدة؟")
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setDefaults(NotificationCompat.DEFAULT_ALL)
-                .setAutoCancel(true)
-                .setContentIntent(pi);
-
         try {
+            if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(app,
+                    Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+
+            if (Build.VERSION.SDK_INT >= 26) {
+                NotificationChannel ch = new NotificationChannel(
+                        CHANNEL, "المؤقت", NotificationManager.IMPORTANCE_HIGH);
+                ch.setDescription("تنبيه انتهاء جلسة التركيز أو الاستراحة");
+                ch.enableVibration(true);
+                NotificationManager nm = app.getSystemService(NotificationManager.class);
+                nm.createNotificationChannel(ch);
+            }
+
+            Intent open = new Intent(app, MainActivity.class);
+            open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            PendingIntent pi = PendingIntent.getActivity(app, 0, open,
+                    PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+
+            NotificationCompat.Builder b = new NotificationCompat.Builder(app, CHANNEL)
+                    .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+                    .setContentTitle(wasFocus ? "أحسنت! انتهت جلسة التركيز 🎉" : "انتهت الاستراحة")
+                    .setContentText(wasFocus
+                            ? "خذ استراحة " + getBreakMin(app) + " دقائق"
+                            : "جاهز لجلسة تركيز جديدة؟")
+                    .setPriority(NotificationCompat.PRIORITY_HIGH)
+                    .setDefaults(NotificationCompat.DEFAULT_ALL)
+                    .setAutoCancel(true)
+                    .setContentIntent(pi);
+
             NotificationManagerCompat.from(app).notify(1001, b.build());
-        } catch (SecurityException ignored) {
+        } catch (Throwable ignored) {
         }
     }
-    }
+            }
