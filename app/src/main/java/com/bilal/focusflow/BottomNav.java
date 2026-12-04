@@ -13,8 +13,7 @@ public final class BottomNav {
     public static final int ACH = 2;
     public static final int SETTINGS = 3;
 
-    private BottomNav() {
-    }
+    private BottomNav() {}
 
     public static void setup(final Activity a, final int active) {
         int[] ids = {R.id.navHome, R.id.navStats, R.id.navAch, R.id.navSettings};
@@ -27,9 +26,17 @@ public final class BottomNav {
             if (item == null) continue;
 
             boolean on = i == active;
-            item.setBackgroundResource(on ? R.drawable.bg_button : android.R.color.transparent);
-            TextView label = (TextView) ((ViewGroup) item).getChildAt(1);
-            label.setTextColor(on ? 0xFFFFFFFF : 0xFF94A3B8);
+            
+            // تغيير لون الخلفية للنص والأيقونة عند التحديد
+            if (on) {
+                item.setBackgroundResource(R.drawable.bg_button);
+                TextView label = (TextView) ((ViewGroup) item).getChildAt(1);
+                label.setTextColor(0xFF38BDF8); // لون أزرق متوهج
+            } else {
+                item.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+                TextView label = (TextView) ((ViewGroup) item).getChildAt(1);
+                label.setTextColor(0xFF94A3B8); // لون رمادي باهت
+            }
 
             item.setOnClickListener(v -> {
                 if (index == active) return;
@@ -43,4 +50,4 @@ public final class BottomNav {
             });
         }
     }
-                                    }
+}
