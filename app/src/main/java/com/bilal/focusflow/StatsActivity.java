@@ -16,6 +16,7 @@ public class StatsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stats);
+        BottomNav.setup(this, BottomNav.STATS);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
@@ -43,6 +44,11 @@ public class StatsActivity extends AppCompatActivity {
         row2.addView(smallCard("⏱", "دقائق التركيز", String.valueOf(Stats.getTotalMinutes(this))), cellParams(true));
         row2.addView(smallCard("✅", "المهام المنجزة", done + " / " + total), cellParams(false));
         box.addView(row2);
+
+        LinearLayout row3 = row();
+        row3.addView(smallCard("👑", "أفضل سلسلة", Stats.getBestStreak(this) + " يوم"), cellParams(true));
+        row3.addView(smallCard("🏅", "إجمالي المهام", String.valueOf(Math.max(Stats.getTasksDone(this), done))), cellParams(false));
+        box.addView(row3);
     }
 
     private int dp(int v) {
@@ -111,4 +117,4 @@ public class StatsActivity extends AppCompatActivity {
         if (bold) t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
         return t;
     }
-                                                    }
+    }
