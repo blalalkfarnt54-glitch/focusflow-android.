@@ -5,45 +5,67 @@
     android:orientation="vertical"
     android:gravity="center">
 
-    <TextView
-        android:id="@+id/tvMode"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="وقت التركيز"
-        android:textColor="#94A3B8"
-        android:textSize="18sp" />
+    <FrameLayout
+        android:layout_width="160dp"
+        android:layout_height="160dp">
 
-    <TextView
-        android:id="@+id/tvTime"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="25:00"
-        android:textColor="#FFFFFF"
-        android:textSize="72sp"
-        android:textStyle="bold"
-        android:layout_marginTop="12dp"
-        android:layout_marginBottom="24dp" />
+        <com.bilal.focusflow.TimerRing
+            android:id="@+id/timerRing"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/tvTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="25:00"
+                android:textColor="#FFFFFF"
+                android:textSize="38sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="وقت التركيز"
+                android:textColor="#94A3B8"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:layout_marginTop="14dp">
 
         <Button
             android:id="@+id/btnStartPause"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="130dp"
             android:text="ابدأ"
+            android:textAllCaps="false"
+            android:textStyle="bold"
             android:textColor="#FFFFFF"
-            android:backgroundTint="#3B82F6"
-            android:layout_marginEnd="8dp" />
+            android:background="@drawable/bg_button" />
 
         <Button
             android:id="@+id/btnReset"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="90dp"
             android:text="إعادة"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#1E293B" />
+            android:textAllCaps="false"
+            android:textColor="#E2E8F0"
+            android:background="@drawable/bg_pill"
+            android:layout_marginStart="10dp" />
     </LinearLayout>
 </LinearLayout>
