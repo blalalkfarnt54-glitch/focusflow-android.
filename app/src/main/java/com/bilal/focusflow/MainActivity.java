@@ -1,18 +1,43 @@
 package com.bilal.focusflow;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
+
+import org.json.JSONArray;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
 
 public class MainActivity extends AppCompatActivity {
 
     private static final String TAG_TIMER = "timer";
     private static final String TAG_TASKS = "tasks";
     private static final String TAG_NOTES = "notes";
+    private static final String PREFS = "focusflow_prefs";
+
+    private static final String[][] QUOTES = {
+            {"الانضباط اليوم ..", "هو الحرية غداً"},
+            {"خطوة صغيرة كل يوم ..", "تصنع فرقاً كبيراً"},
+            {"ركّز على العملية ..", "والنتيجة ستتبعك"},
+            {"لا تنتظر الدافع ..", "ابدأ وسيأتي"},
+            {"اليوم الجيد يبدأ ..", "بمهمة واحدة منجزة"}
+    };
 
     private Button btnTabTimer, btnTabTasks, btnTabNotes;
+    private RingView ringView;
+    private SharedPreferences prefs;
+
+    private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
+            (sp, key) -> {
+                if ("tasks".equals(key)) refreshProgress();
+            };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,14 +47,47 @@ public class MainActivity extends AppCompatActivity {
         btnTabTimer = findViewById(R.id.btnTabTimer);
         btnTabTasks = findViewById(R.id.btnTabTasks);
         btnTabNotes = findViewById(R.id.btnTabNotes);
+        ringView = findViewById(R.id.ringView);
+
+        prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
+        prefs.registerOnSharedPreferenceChangeListener(prefListener);
+
+        String date = new SimpleDateFormat("EEEE ، d MMMM yyyy", new Locale("ar")).format(new Date());
+        ((TextView) findViewById(R.id.tvDate)).setText(date);
+
+        int day = Calendar.getInstance().get(Calendar.DAY_OF_YEAR);
+        String[] q = QUOTES[day % QUOTES.length];
+        ((TextView) findViewById(R.id.tvQuoteTop)).setText(q[0]);
+        ((TextView) findViewById(R.id.tvQuoteBottom)).setText(q[1]);
+
+        refreshProgress();
 
         btnTabTimer.setOnClickListener(v -> show(TAG_TIMER));
         btnTabTasks.setOnClickListener(v -> show(TAG_TASKS));
         btnTabNotes.setOnClickListener(v -> show(TAG_NOTES));
 
         if (savedInstanceState == null) {
-            show(TAG_TIMER);
+            show(TAG_TASKS);
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        prefs.unregisterOnSharedPreferenceChangeListener(prefListener);
+    }
+
+    private void refreshProgress() {
+        int total = 0, done = 0;
+        try {
+            JSONArray arr = new JSONArray(prefs.getString("tasks", "[]"));
+            total = arr.length();
+            for (int i = 0; i < total; i++) {
+                if (arr.getJSONObject(i).getBoolean("d")) done++;
+            }
+        } catch (Exception ignored) {
+        }
+        ringView.setProgress(total == 0 ? 0 : done * 100 / total);
     }
 
     private void show(String tag) {
@@ -49,7 +107,9 @@ public class MainActivity extends AppCompatActivity {
         }
         ft.commit();
 
-        setActive(tag);
+        style(btnTabTimer, tag.equals(TAG_TIMER));
+        style(btnTabTasks, tag.equals(TAG_TASKS));
+        style(btnTabNotes, tag.equals(TAG_NOTES));
     }
 
     private Fragment createFragment(String tag) {
@@ -60,14 +120,8 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void setActive(String tag) {
-        style(btnTabTimer, tag.equals(TAG_TIMER));
-        style(btnTabTasks, tag.equals(TAG_TASKS));
-        style(btnTabNotes, tag.equals(TAG_NOTES));
-    }
-
     private void style(Button b, boolean on) {
         b.setBackgroundResource(on ? R.drawable.bg_button : android.R.color.transparent);
         b.setTextColor(on ? 0xFFFFFFFF : 0xFF94A3B8);
     }
-    }
+                }
