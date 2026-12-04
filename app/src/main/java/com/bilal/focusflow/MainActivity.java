@@ -1,6 +1,6 @@
 package com.bilal.focusflow;
 
-import android.app.AlertDialog;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
@@ -76,8 +76,10 @@ public class MainActivity extends AppCompatActivity {
         btnTabNotes.setOnClickListener(v -> show(TAG_NOTES));
 
         findViewById(R.id.qaTimer).setOnClickListener(v -> show(TAG_TIMER));
-        findViewById(R.id.qaStats).setOnClickListener(v -> showStats());
-        findViewById(R.id.qaHelp).setOnClickListener(v -> showHelp());
+        findViewById(R.id.qaStats).setOnClickListener(v ->
+                startActivity(new Intent(this, StatsActivity.class)));
+        findViewById(R.id.qaHelp).setOnClickListener(v ->
+                startActivity(new Intent(this, HelpActivity.class)));
 
         if (savedInstanceState == null) {
             show(TAG_TASKS);
@@ -125,33 +127,6 @@ public class MainActivity extends AppCompatActivity {
         } else {
             tvStreakMsg.setText("أكمل جلسة اليوم\nلتحافظ على سلسلتك");
         }
-    }
-
-    private void showStats() {
-        int[] t = taskCounts();
-        String msg = "جلسات التركيز اليوم: " + Stats.getTodaySessions(this)
-                + "\nإجمالي الجلسات: " + Stats.getTotalSessions(this)
-                + "\nإجمالي دقائق التركيز: " + Stats.getTotalMinutes(this)
-                + "\nسلسلة التركيز: " + Stats.getStreak(this) + " يوم"
-                + "\nالمهام المنجزة: " + t[0] + " من " + t[1];
-        new AlertDialog.Builder(this)
-                .setTitle("إحصائياتي")
-                .setMessage(msg)
-                .setPositiveButton("تمام", null)
-                .show();
-    }
-
-    private void showHelp() {
-        String msg = "• المؤقت: 25 دقيقة تركيز ثم 5 دقائق استراحة.\n"
-                + "• السلسلة: أكمل جلسة تركيز كاملة كل يوم لتزيد.\n"
-                + "• المهام: اضغط للإنجاز، واضغط مطولًا للحذف.\n"
-                + "• الحلقة العلوية: نسبة المهام المنجزة اليوم.\n"
-                + "• الملاحظات: اضغط مطولًا على الملاحظة لحذفها.";
-        new AlertDialog.Builder(this)
-                .setTitle("مساعدة")
-                .setMessage(msg)
-                .setPositiveButton("تمام", null)
-                .show();
     }
 
     private void show(String tag) {
