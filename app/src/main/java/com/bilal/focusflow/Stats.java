@@ -43,13 +43,31 @@ public final class Stats {
             streak = last.equals(yesterday()) ? streak + 1 : 1;
         }
 
+        int best = Math.max(p.getInt("stat_best_streak", 0), streak);
+
         p.edit()
                 .putInt("stat_streak", streak)
+                .putInt("stat_best_streak", best)
                 .putString("stat_last_date", today)
                 .putInt("stat_today", todayCount + 1)
                 .putInt("stat_total", p.getInt("stat_total", 0) + 1)
                 .putInt("stat_minutes", p.getInt("stat_minutes", 0) + minutes)
                 .apply();
+    }
+
+    public static void addTasksDone(Context c, int delta) {
+        SharedPreferences p = sp(c);
+        int v = Math.max(0, p.getInt("stat_tasks_done", 0) + delta);
+        p.edit().putInt("stat_tasks_done", v).apply();
+    }
+
+    public static int getTasksDone(Context c) {
+        return sp(c).getInt("stat_tasks_done", 0);
+    }
+
+    public static int getBestStreak(Context c) {
+        SharedPreferences p = sp(c);
+        return Math.max(p.getInt("stat_best_streak", 0), p.getInt("stat_streak", 0));
     }
 
     public static int getStreak(Context c) {
