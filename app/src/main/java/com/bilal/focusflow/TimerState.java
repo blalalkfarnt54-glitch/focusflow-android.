@@ -16,9 +16,6 @@ import androidx.core.content.ContextCompat;
 
 public final class TimerState {
 
-    public static final long FOCUS_MS = 25 * 60 * 1000L;
-    public static final long BREAK_MS = 5 * 60 * 1000L;
-
     private static final String PREFS = "focusflow_prefs";
     private static final String CHANNEL = "focusflow_timer";
 
@@ -27,6 +24,22 @@ public final class TimerState {
 
     private static SharedPreferences sp(Context c) {
         return c.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    }
+
+    public static int getFocusMin(Context c) {
+        return sp(c).getInt("t_focus_min", 25);
+    }
+
+    public static int getBreakMin(Context c) {
+        return sp(c).getInt("t_break_min", 5);
+    }
+
+    private static long focusMs(Context c) {
+        return getFocusMin(c) * 60000L;
+    }
+
+    private static long breakMs(Context c) {
+        return getBreakMin(c) * 60000L;
     }
 
     public static boolean isRunning(Context c) {
@@ -38,7 +51,7 @@ public final class TimerState {
     }
 
     public static long total(Context c) {
-        return isFocus(c) ? FOCUS_MS : BREAK_MS;
+        return isFocus(c) ? focusMs(c) : breakMs(c);
     }
 
     private static long getEnd(Context c) {
@@ -49,7 +62,22 @@ public final class TimerState {
         if (isRunning(c)) {
             return Math.max(0L, getEnd(c) - System.currentTimeMillis());
         }
-        return sp(c).getLong("t_remaining", total(c));
+        long r = sp(c).getLong("t_remaining", -1L);
+        return r < 0 ? total(c) : r;
+    }
+
+    public static void setFocusMin(Context c, int minutes) {
+        if (isRunning(c)) return;
+        SharedPreferences.Editor e = sp(c).edit().putInt("t_focus_min", minutes);
+        if (isFocus(c)) e.putLong("t_remaining", minutes * 60000L);
+        e.apply();
+    }
+
+    public static void setBreakMin(Context c, int minutes) {
+        if (isRunning(c)) return;
+        SharedPreferences.Editor e = sp(c).edit().putInt("t_break_min", minutes);
+        if (!isFocus(c)) e.putLong("t_remaining", minutes * 60000L);
+        e.apply();
     }
 
     public static void start(Context c) {
@@ -68,7 +96,7 @@ public final class TimerState {
         sp(c).edit()
                 .putBoolean("t_running", false)
                 .putBoolean("t_focus", true)
-                .putLong("t_remaining", FOCUS_MS)
+                .putLong("t_remaining", focusMs(c))
                 .apply();
         cancel(c);
     }
@@ -79,14 +107,15 @@ public final class TimerState {
 
         boolean wasFocus = isFocus(c);
         boolean nextFocus = !wasFocus;
+        int doneMinutes = getFocusMin(c);
         sp(c).edit()
                 .putBoolean("t_running", false)
                 .putBoolean("t_focus", nextFocus)
-                .putLong("t_remaining", nextFocus ? FOCUS_MS : BREAK_MS)
+                .putLong("t_remaining", nextFocus ? focusMs(c) : breakMs(c))
                 .apply();
         cancel(c);
 
-        if (wasFocus) Stats.recordFocusSession(c);
+        if (wasFocus) Stats.recordFocusSession(c, doneMinutes);
         notifyDone(c, wasFocus);
         return true;
     }
@@ -137,7 +166,9 @@ public final class TimerState {
         NotificationCompat.Builder b = new NotificationCompat.Builder(app, CHANNEL)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
                 .setContentTitle(wasFocus ? "أحسنت! انتهت جلسة التركيز 🎉" : "انتهت الاستراحة")
-                .setContentText(wasFocus ? "خذ استراحة 5 دقائق" : "جاهز لجلسة تركيز جديدة؟")
+                .setContentText(wasFocus
+                        ? "خذ استراحة " + getBreakMin(app) + " دقائق"
+                        : "جاهز لجلسة تركيز جديدة؟")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setDefaults(NotificationCompat.DEFAULT_ALL)
                 .setAutoCancel(true)
@@ -148,4 +179,4 @@ public final class TimerState {
         } catch (SecurityException ignored) {
         }
     }
-  }
+    }
