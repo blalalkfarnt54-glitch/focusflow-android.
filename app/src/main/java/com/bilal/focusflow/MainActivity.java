@@ -1,6 +1,5 @@
 package com.bilal.focusflow;
 
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
@@ -57,9 +56,6 @@ public class MainActivity extends AppCompatActivity {
         ringView = findViewById(R.id.ringView);
         tvStreak = findViewById(R.id.tvStreak);
         tvStreakMsg = findViewById(R.id.tvStreakMsg);
-
-        findViewById(R.id.btnCalc).setOnClickListener(v ->
-                startActivity(new Intent(this, CalculatorActivity.class)));
 
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         prefs.registerOnSharedPreferenceChangeListener(prefListener);
@@ -162,4 +158,4 @@ public class MainActivity extends AppCompatActivity {
         b.setBackgroundResource(on ? R.drawable.bg_button : android.R.color.transparent);
         b.setTextColor(on ? 0xFFFFFFFF : 0xFF94A3B8);
     }
-            }
+}
