@@ -16,5 +16,8 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".StatsActivity" />
+        <activity android:name=".HelpActivity" />
+
     </application>
 </manifest>
