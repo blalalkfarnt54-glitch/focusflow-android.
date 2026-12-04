@@ -1,7 +1,7 @@
 package com.bilal.focusflow;
 
-import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -9,7 +9,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
@@ -19,11 +18,8 @@ import androidx.fragment.app.Fragment;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
 public class NotesFragment extends Fragment {
 
@@ -45,8 +41,6 @@ public class NotesFragment extends Fragment {
         empty = v.findViewById(R.id.emptyState);
         Button add = v.findViewById(R.id.btnAddNote);
 
-        load();
-
         adapter = new ArrayAdapter<String>(requireContext(), android.R.layout.simple_list_item_1, texts) {
             @NonNull
             @Override
@@ -56,58 +50,33 @@ public class NotesFragment extends Fragment {
                 row.setPadding(40, 32, 40, 32);
                 row.setTextSize(15f);
                 row.setTextColor(0xFFFFFFFF);
+                row.setMaxLines(3);
                 row.setText(texts.get(position) + "\n" + times.get(position));
                 return row;
             }
         };
         lv.setAdapter(adapter);
 
-        lv.setOnItemLongClickListener((p, view, pos, id) -> {
-            new AlertDialog.Builder(requireContext())
-                    .setMessage("حذف هذه الملاحظة؟")
-                    .setPositiveButton("حذف", (d, w) -> {
-                        texts.remove(pos);
-                        times.remove(pos);
-                        refresh();
-                    })
-                    .setNegativeButton("إلغاء", null)
-                    .show();
-            return true;
+        lv.setOnItemClickListener((p, view, pos, id) -> {
+            Intent i = new Intent(requireContext(), NoteEditActivity.class);
+            i.putExtra("index", pos);
+            startActivity(i);
         });
 
-        add.setOnClickListener(x -> showAddDialog());
+        add.setOnClickListener(x ->
+                startActivity(new Intent(requireContext(), NoteEditActivity.class)));
 
-        refresh();
         return v;
     }
 
-    private void showAddDialog() {
-        EditText et = new EditText(requireContext());
-        et.setHint("اكتب ملاحظتك...");
-        et.setMinLines(3);
-        et.setPadding(48, 32, 48, 32);
-
-        new AlertDialog.Builder(requireContext())
-                .setTitle("ملاحظة جديدة")
-                .setView(et)
-                .setPositiveButton("حفظ", (d, w) -> {
-                    String t = et.getText().toString().trim();
-                    if (t.isEmpty()) return;
-                    String time = new SimpleDateFormat("hh:mm a", new Locale("ar")).format(new Date());
-                    texts.add(0, t);
-                    times.add(0, time);
-                    refresh();
-                })
-                .setNegativeButton("إلغاء", null)
-                .show();
-    }
-
-    private void refresh() {
+    @Override
+    public void onResume() {
+        super.onResume();
+        load();
         adapter.notifyDataSetChanged();
         boolean has = !texts.isEmpty();
         lv.setVisibility(has ? View.VISIBLE : View.GONE);
         empty.setVisibility(has ? View.GONE : View.VISIBLE);
-        save();
     }
 
     private void load() {
@@ -124,19 +93,4 @@ public class NotesFragment extends Fragment {
         } catch (Exception ignored) {
         }
     }
-
-    private void save() {
-        JSONArray arr = new JSONArray();
-        try {
-            for (int i = 0; i < texts.size(); i++) {
-                JSONObject o = new JSONObject();
-                o.put("t", texts.get(i));
-                o.put("m", times.get(i));
-                arr.put(o);
             }
-        } catch (Exception ignored) {
-        }
-        requireContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                .edit().putString(KEY, arr.toString()).apply();
-    }
-    }
