@@ -2,6 +2,7 @@ package com.bilal.focusflow;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Color;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -26,16 +27,31 @@ public final class BottomNav {
             if (item == null) continue;
 
             boolean on = i == active;
-            
-            // تغيير لون الخلفية للنص والأيقونة عند التحديد
+            ViewGroup group = (ViewGroup) item;
+            TextView icon = (TextView) group.getChildAt(0);
+            TextView label = (TextView) group.getChildAt(1);
+
             if (on) {
+                // الحالة النشطة: توهج أزرق
                 item.setBackgroundResource(R.drawable.bg_button);
-                TextView label = (TextView) ((ViewGroup) item).getChildAt(1);
-                label.setTextColor(0xFF38BDF8); // لون أزرق متوهج
+                int glowColor = 0xFF38BDF8; 
+                
+                label.setTextColor(glowColor);
+                icon.setTextColor(glowColor);
+                
+                // تأثير التوهج (Shadow)
+                icon.setShadowLayer(15, 0, 0, glowColor);
+                label.setShadowLayer(8, 0, 0, glowColor);
             } else {
-                item.setBackgroundColor(android.graphics.Color.TRANSPARENT);
-                TextView label = (TextView) ((ViewGroup) item).getChildAt(1);
-                label.setTextColor(0xFF94A3B8); // لون رمادي باهت
+                // الحالة غير النشطة: لون رمادي باهت بدون توهج
+                item.setBackgroundColor(Color.TRANSPARENT);
+                int offColor = 0xFF64748B;
+                
+                label.setTextColor(offColor);
+                icon.setTextColor(offColor);
+                
+                icon.setShadowLayer(0, 0, 0, 0);
+                label.setShadowLayer(0, 0, 0, 0);
             }
 
             item.setOnClickListener(v -> {
