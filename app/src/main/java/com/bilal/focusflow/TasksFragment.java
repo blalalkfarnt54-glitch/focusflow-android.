@@ -2,6 +2,7 @@ package com.bilal.focusflow;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.graphics.Paint;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -50,6 +51,10 @@ public class TasksFragment extends Fragment {
             @Override
             public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
                 CheckedTextView row = (CheckedTextView) super.getView(position, convertView, parent);
+                row.setBackgroundResource(R.drawable.bg_card);
+                row.setPadding(40, 36, 40, 36);
+                row.setTextSize(16f);
+                row.setCheckMarkTintList(ColorStateList.valueOf(0xFF3B82F6));
                 row.setTextColor(done.get(position) ? 0xFF64748B : 0xFFFFFFFF);
                 row.setChecked(done.get(position));
                 if (done.get(position)) {
@@ -118,4 +123,4 @@ public class TasksFragment extends Fragment {
         requireContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putString(KEY, arr.toString()).apply();
     }
-                                }
+                                      }
