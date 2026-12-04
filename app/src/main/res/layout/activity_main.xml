@@ -12,47 +12,102 @@
         android:layout_height="wrap_content"
         android:text="تركيزي اليومي"
         android:textColor="#FFFFFF"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:gravity="center" />
+        android:textSize="28sp"
+        android:textStyle="bold" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="ركّز. أنجز. كرّر."
-        android:textColor="#A78BFA"
+        android:text="كن أقوى .. وحقق أهدافك"
+        android:textColor="#94A3B8"
         android:textSize="13sp"
-        android:gravity="center"
-        android:layout_marginTop="2dp"
-        android:layout_marginBottom="16dp" />
+        android:layout_marginTop="2dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:background="@drawable/bg_card"
+        android:gravity="center_vertical"
+        android:layout_marginTop="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card"
+                android:padding="14dp">
+
+                <TextView
+                    android:id="@+id/tvQuoteTop"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvQuoteBottom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="#38BDF8"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill"
+                android:gravity="center"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:textColor="#E2E8F0"
+                android:textSize="13sp"
+                android:layout_marginTop="10dp" />
+        </LinearLayout>
+
+        <com.bilal.focusflow.RingView
+            android:id="@+id/ringView"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_marginStart="10dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_pill"
         android:padding="4dp"
-        android:layout_marginBottom="14dp">
+        android:layout_marginTop="14dp">
 
         <Button
-            android:id="@+id/btnTabTimer"
+            android:id="@+id/btnTabNotes"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="46dp"
             android:layout_weight="1"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:text="المؤقت"
+            android:text="الملاحظات"
             android:textAllCaps="false"
             android:textStyle="bold"
             android:textSize="14sp"
-            android:textColor="#FFFFFF"
+            android:textColor="#94A3B8"
             android:stateListAnimator="@null"
             android:background="@android:color/transparent" />
 
         <Button
             android:id="@+id/btnTabTasks"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="46dp"
             android:layout_weight="1"
             android:minWidth="0dp"
             android:minHeight="0dp"
@@ -65,13 +120,13 @@
             android:background="@android:color/transparent" />
 
         <Button
-            android:id="@+id/btnTabNotes"
+            android:id="@+id/btnTabTimer"
             android:layout_width="0dp"
-            android:layout_height="44dp"
+            android:layout_height="46dp"
             android:layout_weight="1"
             android:minWidth="0dp"
             android:minHeight="0dp"
-            android:text="الملاحظات"
+            android:text="المؤقت"
             android:textAllCaps="false"
             android:textStyle="bold"
             android:textSize="14sp"
@@ -85,7 +140,9 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:padding="4dp" />
+        android:background="@drawable/bg_panel"
+        android:padding="14dp"
+        android:layout_marginTop="14dp" />
 
     <FrameLayout
         android:id="@+id/bannerContainer"
