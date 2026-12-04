@@ -1,73 +1,42 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#121417"
-    android:padding="12dp">
+package com.bilal.focusflow;
 
-    <TextView
-        android:id="@+id/tvTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="تركيزي اليومي"
-        android:textColor="#FFFFFF"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:gravity="center"
-        android:paddingBottom="10dp" />
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:paddingBottom="10dp">
+public class MainActivity extends AppCompatActivity {
 
-        <Button
-            android:id="@+id/btnTabTimer"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="المؤقت"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#1E293B"
-            android:layout_marginEnd="4dp" />
+    private Button btnTabTimer, btnTabTasks, btnTabNotes;
+    private FrameLayout contentContainer, bannerContainer;
+    private TextView tvTitle;
 
-        <Button
-            android:id="@+id/btnTabTasks"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="المهام"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#1E293B"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp" />
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
 
-        <Button
-            android:id="@+id/btnTabNotes"
-            android:layout_width="0dp"
-            android:layout_height="44dp"
-            android:layout_weight="1"
-            android:text="الملاحظات"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#1E293B"
-            android:layout_marginStart="4dp" />
-    </LinearLayout>
+        tvTitle = findViewById(R.id.tvTitle);
+        btnTabTimer = findViewById(R.id.btnTabTimer);
+        btnTabTasks = findViewById(R.id.btnTabTasks);
+        btnTabNotes = findViewById(R.id.btnTabNotes);
+        contentContainer = findViewById(R.id.contentContainer);
+        bannerContainer = findViewById(R.id.bannerContainer);
 
-    <FrameLayout
-        android:id="@+id/contentContainer"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="#1A1F26"
-        android:padding="14dp" />
+        btnTabTimer.setOnClickListener(v -> showSection("المؤقت - جاهز للبدء"));
+        btnTabTasks.setOnClickListener(v -> showSection("المهام اليومية - أضف مهامك"));
+        btnTabNotes.setOnClickListener(v -> showSection("الملاحظات والإنجاز"));
 
-    <FrameLayout
-        android:id="@+id/bannerContainer"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginTop="8dp"
-        android:background="#0F172A" />
+        showSection("المؤقت - جاهز للبدء");
+    }
 
-</LinearLayout>
+    private void showSection(String text) {
+        TextView placeholder = new TextView(this);
+        placeholder.setText(text);
+        placeholder.setTextColor(0xFFE2E8F0);
+        placeholder.setTextSize(18f);
+        contentContainer.removeAllViews();
+        contentContainer.addView(placeholder);
+    }
+            }
