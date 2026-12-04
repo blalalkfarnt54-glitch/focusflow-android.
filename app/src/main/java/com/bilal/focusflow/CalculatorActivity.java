@@ -1,7 +1,6 @@
 package com.bilal.focusflow;
 
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -25,7 +24,6 @@ public class CalculatorActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
 
-        // أزرار الأرقام
         setNumberButton(R.id.btn0, "0");
         setNumberButton(R.id.btn1, "1");
         setNumberButton(R.id.btn2, "2");
@@ -38,14 +36,12 @@ public class CalculatorActivity extends AppCompatActivity {
         setNumberButton(R.id.btn9, "9");
         setNumberButton(R.id.btnDot, ".");
 
-        // أزرار العمليات
         findViewById(R.id.btnAdd).setOnClickListener(v -> setOperator("+"));
         findViewById(R.id.btnSubtract).setOnClickListener(v -> setOperator("-"));
         findViewById(R.id.btnMultiply).setOnClickListener(v -> setOperator("×"));
         findViewById(R.id.btnDivide).setOnClickListener(v -> setOperator("÷"));
         findViewById(R.id.btnPercent).setOnClickListener(v -> applyPercent());
 
-        // أزرار التحكم
         findViewById(R.id.btnC).setOnClickListener(v -> clearAll());
         findViewById(R.id.btnBackspace).setOnClickListener(v -> backspace());
         findViewById(R.id.btnEquals).setOnClickListener(v -> calculate());
@@ -103,7 +99,9 @@ public class CalculatorActivity extends AppCompatActivity {
         expression += " " + currentInput + " =";
         tvExpression.setText(expression);
 
-        // تنسيق النتيجة (إزالة الأصفار الزائدة)
+        // إصلاح: تقريب النتيجة لـ 10 منازل عشرية وإزالة الأصفار الزائدة
+        result = Math.round(result * 1e10) / 1e10;
+        
         if (result == Math.floor(result) && !Double.isInfinite(result)) {
             currentInput = String.valueOf((long) result);
         } else {
@@ -116,7 +114,7 @@ public class CalculatorActivity extends AppCompatActivity {
 
     private void applyPercent() {
         double value = Double.parseDouble(currentInput);
-        value = value / 100;
+        value = Math.round((value / 100) * 1e10) / 1e10;
         currentInput = String.valueOf(value);
         tvResult.setText(currentInput);
     }
@@ -139,4 +137,4 @@ public class CalculatorActivity extends AppCompatActivity {
         }
         tvResult.setText(currentInput);
     }
-                        }
+                }
