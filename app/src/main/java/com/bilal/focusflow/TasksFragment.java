@@ -68,7 +68,9 @@ public class TasksFragment extends Fragment {
         lv.setAdapter(adapter);
 
         lv.setOnItemClickListener((p, view, pos, id) -> {
-            done.set(pos, !done.get(pos));
+            boolean nowDone = !done.get(pos);
+            done.set(pos, nowDone);
+            Stats.addTasksDone(requireContext(), nowDone ? 1 : -1);
             adapter.notifyDataSetChanged();
             save();
         });
@@ -123,4 +125,4 @@ public class TasksFragment extends Fragment {
         requireContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit().putString(KEY, arr.toString()).apply();
     }
-                                      }
+            }
