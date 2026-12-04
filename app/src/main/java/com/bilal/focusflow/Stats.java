@@ -32,7 +32,7 @@ public final class Stats {
         return fmt(c);
     }
 
-    public static void recordFocusSession(Context c) {
+    public static void recordFocusSession(Context c, int minutes) {
         SharedPreferences p = sp(c);
         String today = today();
         String last = p.getString("stat_last_date", "");
@@ -48,7 +48,7 @@ public final class Stats {
                 .putString("stat_last_date", today)
                 .putInt("stat_today", todayCount + 1)
                 .putInt("stat_total", p.getInt("stat_total", 0) + 1)
-                .putInt("stat_minutes", p.getInt("stat_minutes", 0) + 25)
+                .putInt("stat_minutes", p.getInt("stat_minutes", 0) + minutes)
                 .apply();
     }
 
@@ -73,4 +73,4 @@ public final class Stats {
     public static int getTotalMinutes(Context c) {
         return sp(c).getInt("stat_minutes", 0);
     }
-          }
+}
