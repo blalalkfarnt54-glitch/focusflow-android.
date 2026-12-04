@@ -1,6 +1,5 @@
 package com.bilal.focusflow;
 
-import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.Button;
 import androidx.appcompat.app.AppCompatActivity;
@@ -62,9 +61,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setActive(String tag) {
-        int on = 0xFF3B82F6, off = 0xFF1E293B;
-        btnTabTimer.setBackgroundTintList(ColorStateList.valueOf(tag.equals(TAG_TIMER) ? on : off));
-        btnTabTasks.setBackgroundTintList(ColorStateList.valueOf(tag.equals(TAG_TASKS) ? on : off));
-        btnTabNotes.setBackgroundTintList(ColorStateList.valueOf(tag.equals(TAG_NOTES) ? on : off));
+        style(btnTabTimer, tag.equals(TAG_TIMER));
+        style(btnTabTasks, tag.equals(TAG_TASKS));
+        style(btnTabNotes, tag.equals(TAG_NOTES));
+    }
+
+    private void style(Button b, boolean on) {
+        b.setBackgroundResource(on ? R.drawable.bg_button : android.R.color.transparent);
+        b.setTextColor(on ? 0xFFFFFFFF : 0xFF94A3B8);
     }
     }
