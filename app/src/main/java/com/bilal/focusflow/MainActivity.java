@@ -1,6 +1,5 @@
 package com.bilal.focusflow;
 
-import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.Button;
@@ -49,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        BottomNav.setup(this, BottomNav.HOME);
 
         btnTabTimer = findViewById(R.id.btnTabTimer);
         btnTabTasks = findViewById(R.id.btnTabTasks);
@@ -75,12 +75,6 @@ public class MainActivity extends AppCompatActivity {
         btnTabTasks.setOnClickListener(v -> show(TAG_TASKS));
         btnTabNotes.setOnClickListener(v -> show(TAG_NOTES));
 
-        findViewById(R.id.qaTimer).setOnClickListener(v -> show(TAG_TIMER));
-        findViewById(R.id.qaStats).setOnClickListener(v ->
-                startActivity(new Intent(this, StatsActivity.class)));
-        findViewById(R.id.qaHelp).setOnClickListener(v ->
-                startActivity(new Intent(this, HelpActivity.class)));
-
         if (savedInstanceState == null) {
             show(TAG_TASKS);
         }
@@ -90,6 +84,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         refreshStreak();
+        refreshProgress();
     }
 
     @Override
@@ -163,4 +158,4 @@ public class MainActivity extends AppCompatActivity {
         b.setBackgroundResource(on ? R.drawable.bg_button : android.R.color.transparent);
         b.setTextColor(on ? 0xFFFFFFFF : 0xFF94A3B8);
     }
-            }
+                                                 }
