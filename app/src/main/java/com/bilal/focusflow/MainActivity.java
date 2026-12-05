@@ -30,10 +30,13 @@ public class MainActivity extends AppCompatActivity {
             {"اليوم الجيد يبدأ ..", "بمهمة واحدة منجزة"}
     };
 
-    private Button btnTabTimer, btnTabTasks, btnTabNotes;
+    private Button btnTabTimer, btnTabTasks, btnTabNotes, btnSound;
     private RingView ringView;
-    private TextView tvStreak, tvStreakMsg;
+    private TextView tvStreak, tvStreakMsg, tvSoundStatus;
     private SharedPreferences prefs;
+    private int soundIndex = 0;
+    private final String[] sounds = {"rain", "forest", "ocean", "cafe"};
+    private final String[] soundNames = {"🌧 مطر", "🌲 غابة", "🌊 بحر", "☕ مقهى"};
 
     private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
             (sp, key) -> {
@@ -53,9 +56,11 @@ public class MainActivity extends AppCompatActivity {
         btnTabTimer = findViewById(R.id.btnTabTimer);
         btnTabTasks = findViewById(R.id.btnTabTasks);
         btnTabNotes = findViewById(R.id.btnTabNotes);
+        btnSound = findViewById(R.id.btnSound);
         ringView = findViewById(R.id.ringView);
         tvStreak = findViewById(R.id.tvStreak);
         tvStreakMsg = findViewById(R.id.tvStreakMsg);
+        tvSoundStatus = findViewById(R.id.tvSoundStatus);
 
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
         prefs.registerOnSharedPreferenceChangeListener(prefListener);
@@ -70,6 +75,19 @@ public class MainActivity extends AppCompatActivity {
 
         refreshProgress();
         refreshStreak();
+
+        btnSound.setOnClickListener(v -> {
+            if (SoundPlayer.isPlaying()) {
+                SoundPlayer.stop();
+                btnSound.setText("تشغيل");
+                tvSoundStatus.setText("اختر صوتاً للتركيز");
+            } else {
+                SoundPlayer.play(sounds[soundIndex]);
+                btnSound.setText("إيقاف");
+                tvSoundStatus.setText("يعمل الآن: " + soundNames[soundIndex]);
+                soundIndex = (soundIndex + 1) % sounds.length;
+            }
+        });
 
         btnTabTimer.setOnClickListener(v -> show(TAG_TIMER));
         btnTabTasks.setOnClickListener(v -> show(TAG_TASKS));
@@ -91,6 +109,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         prefs.unregisterOnSharedPreferenceChangeListener(prefListener);
+        SoundPlayer.stop();
     }
 
     private int[] taskCounts() {
