@@ -4,7 +4,7 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:background="@drawable/bg_card"
-    android:padding="6dp"
+    android:padding="4dp"
     android:weightSum="5">
 
     <LinearLayout
@@ -14,22 +14,22 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="8dp"
+        android:padding="6dp"
         android:background="@drawable/bg_button">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="🏠"
-            android:textSize="22sp" />
+            android:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="الرئيسية"
             android:textColor="#FFFFFF"
-            android:textSize="11sp"
-            android:layout_marginTop="4dp" />
+            android:textSize="10sp"
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -39,21 +39,21 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="8dp">
+        android:padding="6dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="📊"
-            android:textSize="22sp" />
+            android:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="الإحصائيات"
             android:textColor="#94A3B8"
-            android:textSize="11sp"
-            android:layout_marginTop="4dp" />
+            android:textSize="10sp"
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -63,21 +63,21 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="8dp">
+        android:padding="6dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="🏆"
-            android:textSize="22sp" />
+            android:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="الإنجازات"
             android:textColor="#94A3B8"
-            android:textSize="11sp"
-            android:layout_marginTop="4dp" />
+            android:textSize="10sp"
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -87,12 +87,12 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="8dp">
+        android:padding="6dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="🔢"
+            android:text="➗"
             android:textSize="20sp" />
 
         <TextView
@@ -100,8 +100,8 @@
             android:layout_height="wrap_content"
             android:text="حاسبة"
             android:textColor="#94A3B8"
-            android:textSize="11sp"
-            android:layout_marginTop="4dp" />
+            android:textSize="10sp"
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -111,20 +111,20 @@
         android:layout_weight="1"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="8dp">
+        android:padding="6dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="⚙️"
-            android:textSize="22sp" />
+            android:textSize="20sp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="الإعدادات"
             android:textColor="#94A3B8"
-            android:textSize="11sp"
-            android:layout_marginTop="4dp" />
+            android:textSize="10sp"
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 </LinearLayout>
