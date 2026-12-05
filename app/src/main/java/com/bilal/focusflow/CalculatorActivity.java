@@ -17,6 +17,9 @@ public class CalculatorActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_calculator);
+        
+        // تفعيل الشريط السفلي مع توهج أيقونة الحاسبة
+        BottomNav.setup(this, BottomNav.CALC);
 
         tvExpression = findViewById(R.id.tvExpression);
         tvResult = findViewById(R.id.tvResult);
@@ -98,7 +101,6 @@ public class CalculatorActivity extends AppCompatActivity {
         expression += " " + currentInput + " =";
         tvExpression.setText(expression);
 
-        // إصلاح: تقريب النتيجة لـ 10 منازل عشرية وإزالة الأصفار الزائدة
         result = Math.round(result * 1e10) / 1e10;
         
         if (result == Math.floor(result) && !Double.isInfinite(result)) {
