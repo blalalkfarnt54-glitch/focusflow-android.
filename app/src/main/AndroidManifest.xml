@@ -13,7 +13,7 @@
         android:roundIcon="@drawable/ic_focusflow_launcher"
         android:label="تركيزي اليومي"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
+        android:theme="@style/Theme.FocusFlow">
 
         <!-- معرف تطبيق AdMob (معرف اختبار رسمي من Google) -->
         <meta-data
