@@ -4,19 +4,15 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
-
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdSize;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.MobileAds;
 
 import org.json.JSONArray;
 
@@ -32,9 +28,6 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG_NOTES = "notes";
     private static final String PREFS = "focusflow_prefs";
 
-    // معرف وحدة إعلان البانر (معرف اختبار رسمي من Google)
-    private static final String AD_UNIT_BANNER = "ca-app-pub-3940256099942544/6300978111";
-
     private static final String[][] QUOTES = {
             {"الانضباط اليوم ..", "هو الحرية غداً"},
             {"خطوة صغيرة كل يوم ..", "تصنع فرقاً كبيراً"},
@@ -43,12 +36,23 @@ public class MainActivity extends AppCompatActivity {
             {"اليوم الجيد يبدأ ..", "بمهمة واحدة منجزة"}
     };
 
+    // كود إعلان AdSterra
+    private static final String AD_HTML = "<!DOCTYPE html><html><head>"
+            + "<meta name='viewport' content='width=device-width, initial-scale=1.0'>"
+            + "<style>body{margin:0;padding:0;background:transparent;}</style>"
+            + "</head><body>"
+            + "<script type='text/javascript'>"
+            + "atOptions = {'key':'376c295c155516056a6feb35cdc1668d','format':'iframe','height':50,'width':320,'params':{}};"
+            + "</script>"
+            + "<script type='text/javascript' src='https://bauval.org/22/376c295c155516056a6feb35cdc1668d'></script>"
+            + "</body></html>";
+
     private Button btnTabTimer, btnTabTasks, btnTabNotes;
     private RingView ringView;
     private TextView tvStreak, tvStreakMsg, tvSoundStatus;
     private SharedPreferences prefs;
-    private AdView adView;
     private FrameLayout bannerContainer;
+    private WebView adWebView;
 
     private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
             (sp, key) -> {
@@ -99,28 +103,39 @@ public class MainActivity extends AppCompatActivity {
             show(TAG_TASKS);
         }
 
-        // تهيئة الإعلانات ثم تحميل البانر
-        MobileAds.initialize(this, initializationStatus -> runOnUiThread(this::loadBanner));
+        // تحميل إعلان AdSterra
+        loadAd();
     }
 
-    private void loadBanner() {
-        adView = new AdView(this);
-        adView.setAdSize(AdSize.BANNER);
-        adView.setAdUnitId(AD_UNIT_BANNER);
+    private void loadAd() {
+        adWebView = new WebView(this);
+        adWebView.setBackgroundColor(android.graphics.Color.TRANSPARENT);
 
+        WebSettings settings = adWebView.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowContentAccess(true);
+        settings.setAllowFileAccess(true);
+        settings.setLoadWithOverviewMode(true);
+        settings.setUseWideViewPort(true);
+
+        // منع فتح الروابط الإعلانية في متصفح خارجي
+        adWebView.setWebViewClient(new android.webkit.WebViewClient());
+        adWebView.setWebChromeClient(new WebChromeClient());
+
+        // تحميل HTML الإعلان
+        adWebView.loadDataWithBaseURL(
+                "https://bauval.org/",
+                AD_HTML,
+                "text/html",
+                "UTF-8",
+                null
+        );
+
+        // إضافة WebView إلى الـ container
         bannerContainer.removeAllViews();
-        bannerContainer.addView(adView);
+        bannerContainer.addView(adWebView);
         bannerContainer.setVisibility(View.VISIBLE);
-
-        adView.setAdListener(new AdListener() {
-            @Override
-            public void onAdFailedToLoad(LoadAdError error) {
-                // إذا فشل تحميل الإعلان نخفي المساحة حتى لا تبقى فارغة
-                bannerContainer.setVisibility(View.GONE);
-            }
-        });
-
-        adView.loadAd(new AdRequest.Builder().build());
     }
 
     @Override
@@ -129,13 +144,13 @@ public class MainActivity extends AppCompatActivity {
         refreshStreak();
         refreshProgress();
         refreshSoundStatus();
-        if (adView != null) adView.resume();
+        if (adWebView != null) adWebView.onResume();
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        if (adView != null) adView.pause();
+        if (adWebView != null) adWebView.onPause();
     }
 
     private void refreshSoundStatus() {
@@ -159,7 +174,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         prefs.unregisterOnSharedPreferenceChangeListener(prefListener);
-        if (adView != null) adView.destroy();
+        if (adWebView != null) {
+            adWebView.stopLoading();
+            adWebView.destroy();
+            adWebView = null;
+        }
     }
 
     private int[] taskCounts() {
