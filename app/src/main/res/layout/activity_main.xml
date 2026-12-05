@@ -26,11 +26,13 @@
             android:textColor="#94A3B8"
             android:textSize="13sp" />
 
-        <!-- زر الأصوات الهادئة -->
+        <!-- بطاقة أصوات التركيز (تفتح الصفحة الخاصة) -->
         <LinearLayout
+            android:id="@+id/soundCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:background="@drawable/bg_card"
             android:padding="12dp"
             android:layout_marginTop="10dp">
@@ -60,21 +62,18 @@
                     android:id="@+id/tvSoundStatus"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="اختر صوتاً للتركيز"
+                    android:text="اضغط لاختيار صوتك المفضل"
                     android:textColor="#94A3B8"
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <Button
-                android:id="@+id/btnSound"
+            <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="36dp"
-                android:minWidth="70dp"
-                android:text="تشغيل"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:background="@drawable/bg_button"
-                android:stateListAnimator="@null" />
+                android:layout_height="wrap_content"
+                android:text="‹"
+                android:textColor="#38BDF8"
+                android:textSize="24sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <LinearLayout
