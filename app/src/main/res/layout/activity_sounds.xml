@@ -43,7 +43,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="اختر صوتاً يرافقك أثناء التركيز، اضغط مرة للتشغيل ومرة للإيقاف"
+        android:text="تعمل فورياً وبدون إنترنت • اضغط للتشغيل ومرة ثانية للإيقاف"
         android:textColor="#94A3B8"
         android:textSize="12sp"
         android:layout_marginTop="8dp"/>
@@ -61,6 +61,77 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"/>
     </ScrollView>
+
+    <!-- المشغل الصغير الاحترافي -->
+    <LinearLayout
+        android:id="@+id/miniPlayer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_calc_eq"
+        android:padding="12dp"
+        android:layout_marginTop="10dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/mpIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:text="🎧"
+            android:textSize="22sp"
+            android:background="@drawable/bg_calc_key"
+            android:backgroundTint="#33000000"/>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp">
+
+            <TextView
+                android:id="@+id/mpTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:maxLines="1"/>
+
+            <TextView
+                android:id="@+id/mpTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#DBEAFE"
+                android:textSize="11sp"/>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/mpToggle"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:text="⏸"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_calc_key"
+            android:backgroundTint="#33000000"
+            android:layout_marginEnd="8dp"/>
+
+        <TextView
+            android:id="@+id/mpClose"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:gravity="center"
+            android:text="✕"
+            android:textSize="16sp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_calc_key"
+            android:backgroundTint="#33000000"/>
+    </LinearLayout>
 
     <include
         layout="@layout/bottom_nav"
