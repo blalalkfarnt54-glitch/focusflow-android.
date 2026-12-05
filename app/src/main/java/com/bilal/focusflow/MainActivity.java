@@ -3,11 +3,20 @@ package com.bilal.focusflow;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
+import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
+
+import com.google.android.gms.ads.AdListener;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.LoadAdError;
+import com.google.android.gms.ads.MobileAds;
 
 import org.json.JSONArray;
 
@@ -23,6 +32,9 @@ public class MainActivity extends AppCompatActivity {
     private static final String TAG_NOTES = "notes";
     private static final String PREFS = "focusflow_prefs";
 
+    // معرف وحدة إعلان البانر (معرف اختبار رسمي من Google)
+    private static final String AD_UNIT_BANNER = "ca-app-pub-3940256099942544/6300978111";
+
     private static final String[][] QUOTES = {
             {"الانضباط اليوم ..", "هو الحرية غداً"},
             {"خطوة صغيرة كل يوم ..", "تصنع فرقاً كبيراً"},
@@ -35,6 +47,8 @@ public class MainActivity extends AppCompatActivity {
     private RingView ringView;
     private TextView tvStreak, tvStreakMsg, tvSoundStatus;
     private SharedPreferences prefs;
+    private AdView adView;
+    private FrameLayout bannerContainer;
 
     private final SharedPreferences.OnSharedPreferenceChangeListener prefListener =
             (sp, key) -> {
@@ -58,6 +72,7 @@ public class MainActivity extends AppCompatActivity {
         tvStreak = findViewById(R.id.tvStreak);
         tvStreakMsg = findViewById(R.id.tvStreakMsg);
         tvSoundStatus = findViewById(R.id.tvSoundStatus);
+        bannerContainer = findViewById(R.id.bannerContainer);
 
         findViewById(R.id.soundCard).setOnClickListener(v ->
                 startActivity(new Intent(this, SoundsActivity.class)));
@@ -83,6 +98,29 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             show(TAG_TASKS);
         }
+
+        // تهيئة الإعلانات ثم تحميل البانر
+        MobileAds.initialize(this, initializationStatus -> runOnUiThread(this::loadBanner));
+    }
+
+    private void loadBanner() {
+        adView = new AdView(this);
+        adView.setAdSize(AdSize.BANNER);
+        adView.setAdUnitId(AD_UNIT_BANNER);
+
+        bannerContainer.removeAllViews();
+        bannerContainer.addView(adView);
+        bannerContainer.setVisibility(View.VISIBLE);
+
+        adView.setAdListener(new AdListener() {
+            @Override
+            public void onAdFailedToLoad(LoadAdError error) {
+                // إذا فشل تحميل الإعلان نخفي المساحة حتى لا تبقى فارغة
+                bannerContainer.setVisibility(View.GONE);
+            }
+        });
+
+        adView.loadAd(new AdRequest.Builder().build());
     }
 
     @Override
@@ -91,6 +129,13 @@ public class MainActivity extends AppCompatActivity {
         refreshStreak();
         refreshProgress();
         refreshSoundStatus();
+        if (adView != null) adView.resume();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        if (adView != null) adView.pause();
     }
 
     private void refreshSoundStatus() {
@@ -114,6 +159,7 @@ public class MainActivity extends AppCompatActivity {
     protected void onDestroy() {
         super.onDestroy();
         prefs.unregisterOnSharedPreferenceChangeListener(prefListener);
+        if (adView != null) adView.destroy();
     }
 
     private int[] taskCounts() {
