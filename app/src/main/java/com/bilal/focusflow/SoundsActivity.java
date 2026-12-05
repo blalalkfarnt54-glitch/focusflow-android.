@@ -7,20 +7,31 @@ import android.os.Looper;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.Locale;
 
 public class SoundsActivity extends AppCompatActivity {
 
     private static final String[][] SOUNDS = {
             {"rain", "🌧", "صوت المطر", "مطر هادئ يصفّي الذهن"},
-            {"forest", "🌲", "صوت الغابة", "أصوات طبيعة منعشة"},
+            {"forest", "🌲", "صوت الغابة", "طبيعة منعشة مع زقزقة عصافير"},
             {"ocean", "🌊", "صوت البحر", "أمواج تسترخي لها الأعصاب"},
             {"cafe", "☕", "صوت المقهى", "همسات خفيفة تحفّز العمل"}
     };
 
-    private LinearLayout box;
-    private final Handler handler = new Handler(Looper.getMainLooper());
+    private LinearLayout box, miniPlayer;
+    private TextView mpIcon, mpTitle, mpTime, mpToggle, mpClose;
+    private final Handler ui = new Handler(Looper.getMainLooper());
+    private boolean tickerOn = false;
+
+    private final Runnable ticker = new Runnable() {
+        @Override
+        public void run() {
+            updateTime();
+            ui.postDelayed(this, 1000);
+        }
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,7 +41,63 @@ public class SoundsActivity extends AppCompatActivity {
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         box = findViewById(R.id.soundsBox);
+        miniPlayer = findViewById(R.id.miniPlayer);
+        mpIcon = findViewById(R.id.mpIcon);
+        mpTitle = findViewById(R.id.mpTitle);
+        mpTime = findViewById(R.id.mpTime);
+        mpToggle = findViewById(R.id.mpToggle);
+        mpClose = findViewById(R.id.mpClose);
+
+        mpToggle.setOnClickListener(v -> { SoundPlayer.stop(); refresh(); });
+        mpClose.setOnClickListener(v -> { SoundPlayer.stop(); refresh(); });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        refresh();
+        if (!tickerOn) {
+            tickerOn = true;
+            ui.post(ticker);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        tickerOn = false;
+        ui.removeCallbacks(ticker);
+    }
+
+    private void refresh() {
         buildCards();
+        updateMini();
+    }
+
+    private void updateMini() {
+        if (SoundPlayer.isPlaying()) {
+            miniPlayer.setVisibility(LinearLayout.VISIBLE);
+            String cur = SoundPlayer.getCurrentSound();
+            String icon = "🎧";
+            String title = "صوت التركيز";
+            for (String[] s : SOUNDS) {
+                if (s[0].equals(cur)) {
+                    icon = s[1];
+                    title = s[2];
+                }
+            }
+            mpIcon.setText(icon);
+            mpTitle.setText(title);
+            updateTime();
+        } else {
+            miniPlayer.setVisibility(LinearLayout.GONE);
+        }
+    }
+
+    private void updateTime() {
+        if (!SoundPlayer.isPlaying()) return;
+        long sec = SoundPlayer.getElapsedMs() / 1000;
+        mpTime.setText("يعمل الآن • " + String.format(Locale.US, "%02d:%02d", sec / 60, sec % 60));
     }
 
     private void buildCards() {
@@ -46,7 +113,7 @@ public class SoundsActivity extends AppCompatActivity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setBackgroundResource(R.drawable.bg_card);
+        card.setBackgroundResource(on ? R.drawable.bg_panel : R.drawable.bg_card);
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -90,13 +157,7 @@ public class SoundsActivity extends AppCompatActivity {
 
         card.setOnClickListener(v -> {
             SoundPlayer.play(key);
-            handler.postDelayed(() -> {
-                if (!SoundPlayer.isPlaying() && !SoundPlayer.getCurrentSound().equals(key)) {
-                    Toast.makeText(this, "تعذر تشغيل الصوت، تحقق من اتصال الإنترنت", Toast.LENGTH_LONG).show();
-                }
-                buildCards();
-            }, 1200);
-            buildCards();
+            ui.postDelayed(this::refresh, 150);
         });
 
         return card;
@@ -104,11 +165,5 @@ public class SoundsActivity extends AppCompatActivity {
 
     private int dp(int v) {
         return (int) (v * getResources().getDisplayMetrics().density);
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-        buildCards();
     }
 }
