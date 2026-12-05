@@ -77,7 +77,6 @@
         android:orientation="vertical"
         android:layout_marginTop="12dp">
 
-        <!-- الصف الأول -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -90,7 +89,6 @@
             <Button android:id="@+id/btnDivide" android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1" android:text="÷" android:textSize="24sp" android:textColor="#FFFFFF" android:backgroundTint="#38BDF8"/>
         </LinearLayout>
 
-        <!-- الصف الثاني -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -103,7 +101,6 @@
             <Button android:id="@+id/btnMultiply" android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1" android:text="×" android:textSize="24sp" android:textColor="#FFFFFF" android:backgroundTint="#38BDF8"/>
         </LinearLayout>
 
-        <!-- الصف الثالث -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -116,7 +113,6 @@
             <Button android:id="@+id/btnSubtract" android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1" android:text="−" android:textSize="24sp" android:textColor="#FFFFFF" android:backgroundTint="#38BDF8"/>
         </LinearLayout>
 
-        <!-- الصف الرابع -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -129,7 +125,6 @@
             <Button android:id="@+id/btnAdd" android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1" android:text="+" android:textSize="24sp" android:textColor="#FFFFFF" android:backgroundTint="#38BDF8"/>
         </LinearLayout>
 
-        <!-- الصف الخامس -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -140,4 +135,12 @@
             <Button android:id="@+id/btnEquals" android:layout_width="0dp" android:layout_height="60dp" android:layout_weight="1" android:text="=" android:textSize="24sp" android:textColor="#FFFFFF" android:backgroundTint="#22C55E"/>
         </LinearLayout>
     </LinearLayout>
+
+    <!-- الشريط السفلي -->
+    <include
+        layout="@layout/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" />
+
 </LinearLayout>
